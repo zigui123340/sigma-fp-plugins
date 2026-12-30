@@ -12,14 +12,21 @@ Independent third-party **Loader v4 plugins for the SIGMA fp (firmware Ver. 5.02
 
 | Plugin | Version | Summary | Download | Docs |
 |---|---|---|---|---|
+| **PreCap** (`PCAP`) | `v0.2.0` | Silent pre-capture ring buffer for Still Continuous shooting (4–10 frames, 4–18 fps, Half-Press or AEL trigger, 0 files & 0 DCF skips on cancel). Default **Off**. | [Release `precap-v0.2.0`](https://github.com/zigui123340/sigma-fp-plugins/releases/tag/precap-v0.2.0) | [README](plugins/precapture/README.md) |
 | **AlwaysDMF** (`ADMF`) | `v0.1.4` | Turn modern L-mount focus rings anytime in AF-S / AF-C / CINE Constant AF without half-pressing S1 or enabling stock `AF+MF`; auto-resumes AF-C after you stop. Default **Off**. | [Release `always-dmf-v0.1.4`](https://github.com/zigui123340/sigma-fp-plugins/releases/tag/always-dmf-v0.1.4) | [README](plugins/always-dmf/README.md) |
 | **DialGuard** (`DGRD`) | `v0.1.1` | Prevents accidental rear-dial exposure changes in Live View by requiring half-press S1 + rear dial. Front dial, MENU, QS, playback, and Crop Zoom protection remain stock. **Note: ships `On` by default (`STILL` scope).** | [Release `dial-guard-v0.1.1`](https://github.com/zigui123340/sigma-fp-plugins/releases/tag/dial-guard-v0.1.1) | [README](plugins/dial-guard/README.md) |
-
-> Related plugin: **PreCap `v0.2.0`** (silent high-speed continuous pre-capture) is published separately at [`zigui123340/fpSup` Release `precap-v0.2.0`](https://github.com/zigui123340/fpSup/releases/tag/precap-v0.2.0).
 
 ---
 
 ## Overview
+
+### PreCap — Silent Still Continuous Pre-Capture
+- **Problem**: When shooting fleeting moments in Still Continuous mode, the moment often happens just before you finish pressing the shutter all the way (`S2`).
+- **Behavior**:
+  - Hold **Half-Press (`S1`)** or optional **AEL** to buffer 4–10 frames silently at 4–18 fps; press `S2` to save the buffered frames ahead of the live burst in chronological order.
+  - Release without pressing `S2` to discard cleanly — **0 files written and 0 `SDIMxxxx` file-number skips**.
+  - Eliminates 18 Hz capacity-counter OSD flicker while buffering (also set stock **Shutter Blackout** to **OFF** for the cleanest Live View).
+  - **Ships `Off` by default** — configure in `MENU → fpSup → PreCap` (`14-bit DNG`: default `6`, safe max `8`).
 
 ### AlwaysDMF — Always-On Manual Focus Ring
 - **Problem**: In AF-S or CINE Constant AF, manually nudging focus normally requires flipping the physical `AF/MF` switch or half-pressing S1 with stock `AF+MF` enabled.
@@ -44,6 +51,7 @@ Independent third-party **Loader v4 plugins for the SIGMA fp (firmware Ver. 5.02
 1. **Prepare an official Loader v4 SD card**  
    Use [`ijigen/fpSup`](https://github.com/ijigen/fpSup) (`fpSup-Merge v4`) to create a card with `AutoRun.txt` and `\fpSup\LOADER.BIN`. This repository does not bundle Loader files.
 2. **Copy `.BIN` files from Releases**  
+   - **PreCap**: place `PreCap_v0.2.0.BIN` in `\fpSup\`, and optionally `PRECAP.BIN` in `\fpSup\UI\` (omitting it falls back to 4 rows on the `fpSup` Home page).
    - **AlwaysDMF**: place `AlwaysDMF_v0.1.4.BIN` in `\fpSup\`, and optionally `ALWAYSDMF.BIN` in `\fpSup\UI\` (omitting it falls back to 4 rows on the `fpSup` Home page).
    - **DialGuard**: place `DialGuard_v0.1.1.BIN` in `\fpSup\` (single file, no `UI\` pack required).
    - **No changes to `AutoRun.txt` are needed.**
@@ -54,17 +62,15 @@ Independent third-party **Loader v4 plugins for the SIGMA fp (firmware Ver. 5.02
 
 ## Compatibility & Safety
 
-- **Zero Hook Collisions**: AlwaysDMF (7 hooks) and DialGuard (2 hooks) are completely independent and audited against:
-  - All 17 official `ijigen/fpSup` Loader v4 plugins (`DialFix`, `Lossless`, `Desqueeze`, `TapToZoom`, `RES-Custom`, `LUT`, `RAW-View`, `Gyro2`, `ScreenFlip`, `Stop-FX`, `EarlyFlush`, `UnlockWriter`, `USB-Shell`, `QS-Share`, `COL-Share`, `SensorLab`, `LOADER`)
-  - `PreCap v0.2.0`
-- **Verification**: All hook sites and behaviors are verified against SIGMA fp Ver. 5.02 firmware and Unicorn ARMv7 emulation tests (AlwaysDMF **21/21 PASS**, DialGuard **15/15 PASS**).
+- **Zero Hook Collisions**: PreCap (7 hooks), AlwaysDMF (7 hooks), and DialGuard (2 hooks) all coexist cleanly with zero hook collisions against each other and all 17 official `ijigen/fpSup` Loader v4 plugins (`DialFix`, `Lossless`, `Desqueeze`, `TapToZoom`, `RES-Custom`, `LUT`, `RAW-View`, `Gyro2`, `ScreenFlip`, `Stop-FX`, `EarlyFlush`, `UnlockWriter`, `USB-Shell`, `QS-Share`, `COL-Share`, `SensorLab`, `LOADER`).
+- **Verification**: All hook sites and behaviors are verified against SIGMA fp Ver. 5.02 firmware and Unicorn ARMv7 emulation tests (PreCap **30/30 PASS** + hardware-verified, AlwaysDMF **21/21 PASS**, DialGuard **15/15 PASS**).
 - **Disclaimer**: These plugins modify running camera state in RAM only. Provided "AS IS" without warranty. Confirm firmware **Ver. 5.02** before use; powering off or removing the battery unconditionally restores stock firmware.
 
 ---
 
 ## Relationship with `ijigen/fpSup` & Building from Source
 
-This repository does **not** vendor `fpSup` loader code or build tooling. Builds point to an external `ijigen/fpSup` checkout and a user-supplied Ver. 5.02 decompressed main firmware image (`MAIN_c0000000.bin`, exact size 49,245,696 bytes — required by `build_dmf_ui.py`):
+This repository does **not** vendor `fpSup` loader code or build tooling. Builds point to an external `ijigen/fpSup` checkout and a user-supplied Ver. 5.02 decompressed main firmware image (`MAIN_c0000000.bin`, exact size 49,245,696 bytes — required by the UI builders):
 
 ```bash
 # 1. External dependencies (not bundled here)
@@ -73,11 +79,15 @@ export FP_ROM=/path/to/MAIN_c0000000.bin     # 49,245,696 bytes (Ver. 5.02)
 # Optional: extra directories of .BIN files to audit for hook collisions
 # export PEER_BIN_DIR=/path/to/other/fpSup
 
-# 2. Build AlwaysDMF v0.1.4 (+ optional UI/ALWAYSDMF.BIN) and run 21 tests
+# 2. Build PreCap v0.2.0 (+ optional UI/PRECAP.BIN) and run 30 tests
+python3 -B plugins/precapture/build/build_precap_sup.py --out plugins/precapture/release --with-ui --write-build-json
+python3 -B -m unittest discover -s plugins/precapture/build -p "test_precap_sup.py" -v
+
+# 3. Build AlwaysDMF v0.1.4 (+ optional UI/ALWAYSDMF.BIN) and run 21 tests
 python3 -B plugins/always-dmf/build/build_dmf_sup.py --out plugins/always-dmf/release --with-ui --write-build-json
 python3 -B -m unittest discover -s plugins/always-dmf/build -p "test_*.py" -v
 
-# 3. Build DialGuard v0.1.1 and run 15 tests
+# 4. Build DialGuard v0.1.1 and run 15 tests
 python3 -B plugins/dial-guard/build/build_dialguard_sup.py --out plugins/dial-guard/release --write-build-json
 python3 -B -m unittest discover -s plugins/dial-guard/build -p "test_*.py" -v
 ```
