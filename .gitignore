@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pyo
+*.o
+*.elf
+.DS_Store
+out/

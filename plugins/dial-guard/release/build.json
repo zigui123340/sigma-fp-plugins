@@ -1,0 +1,29 @@
+{
+ "product": "DialGuard \u2014 Loader v4 plugin for SIGMA fp (Ver. 5.02)",
+ "file": "DialGuard_v0.1.1.BIN",
+ "sup_id": "DGRD",
+ "version": "0.1.1",
+ "sha256": "3f4fc1718888a6e5c338d400308842905b286d761c5e2a4dcfd1c2f569ad11b8",
+ "peers_scanned": 168,
+ "sites": {
+  "REAR": "0xC0480B7C",
+  "GATE": "0xC04A5E08"
+ },
+ "state_block_off": 8400,
+ "cfg_file_off": 56,
+ "workspace_block_off": 8576,
+ "sources": {
+  "plugins/dial-guard/dialguard_abi.h": "e7441ef071caf17a9c2676f53ea1f90bba90fafe3eaf04cb7d7d6e149c3e10d0",
+  "plugins/dial-guard/dialguard.S": "4c27b955750ba4eb9f71efca13714e24a3866b622890c2debf3c7c02eef89802",
+  "plugins/dial-guard/dialguard_ui.c": "08a732cc29690f524565cf511b0c2e685d626bf3f280059d0236bb704c91c71e",
+  "plugins/dial-guard/build/build_dialguard_sup.py": "95ff6c6067c268c3ca2a9445e3998728607f0a73245d12ad7b3db5123a5d2039",
+  "plugins/dial-guard/build/test_dialguard_sup.py": "c4c44f77508e6ffd0900e34c3b20655b7db4000a5ced7bb61cbb8ed52842e576"
+ },
+ "sizes": {
+  "bin": 12672,
+  "block": 12672,
+  "code": 12624,
+  "c_code": 6944,
+  "workspace": 4096
+ }
+}

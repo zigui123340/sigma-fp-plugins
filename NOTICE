@@ -1,0 +1,55 @@
+sigma-fp-plugins
+Copyright (C) 2026 zigui123340 (aiden)
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version.  See LICENSE for the full text.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+
+
+== Independent Third-Party Plugins ==
+
+This repository contains independent third-party Loader v4 plugins for the
+SIGMA fp camera (firmware Ver. 5.02).
+
+It is NOT affiliated with, endorsed by, sponsored by, or a replacement for:
+
+  * bei's `fpSup` project (https://github.com/ijigen/fpSup)
+  * SIGMA Corporation
+
+The name "sigma-fp-plugins" is intentionally distinct from "fpSup", in
+accordance with Section 7 supplemental terms in `ijigen/fpSup`'s NOTICE.
+References to `fpSup` and Loader v4 are strictly factual descriptions of
+runtime compatibility and build-time attribution.
+
+
+== Acknowledgements & Upstream Dependency ==
+
+Credit to bei (`ijigen/fpSup`) for creating and maintaining the Loader v4
+(`FSB4` / `FT4S`) architecture, `sloader4.h` ABI, and host-side build/assembly
+tooling (`fp_usb_shell`, `loader-v4`, `uishare`) that these plugins run on and
+build against.
+
+This repository does NOT vendor or redistribute `LOADER.BIN`, `AutoRun.txt`,
+`SUPMGR.BIN`, `fpSup` internal sources, or any SIGMA Corporation firmware image.
+Users obtain Loader v4 directly from `ijigen/fpSup` (`fpSup-Merge v4`).
+
+
+== Scope & Trademarks ==
+
+"SIGMA" and "fp" are trade names/trademarks of SIGMA Corporation. Memory
+addresses, register offsets, and behavioural descriptions in this repository are
+factual interoperability observations of Ver. 5.02 firmware; no SIGMA firmware
+image or proprietary code is redistributed here.
+
+
+== No Warranty ==
+
+These plugins run purely in RAM and modify the running state of camera firmware
+at runtime without flashing NAND/ROM. Powering off removes all hooks; removing
+the battery is an unconditional recovery path. The software is provided "AS IS"
+without warranty of any kind. You alone decide whether to run it on your camera.

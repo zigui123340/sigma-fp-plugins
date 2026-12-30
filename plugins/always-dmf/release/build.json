@@ -1,0 +1,29 @@
+{
+ "product": "AlwaysDMF \u2014 Loader v4 plugin for SIGMA fp (Ver. 5.02)",
+ "file": "AlwaysDMF_v0.1.4.BIN",
+ "sup_id": "ADMF",
+ "version": "0.1.4",
+ "sha256": "89225310968bdf495bc8a5854ddf64d44a2a9838a81f5fd66abedf5ff4642e41",
+ "ui_file": "UI/ALWAYSDMF.BIN",
+ "ui_sha256": "5a5190abef30319cb92bdf45cb6c2c349b42a78730f9b544da7a58f7803c7d3d",
+ "cfg_file_off": 56,
+ "state_block_off": 12784,
+ "workspace_block_off": 12992,
+ "peer_bins_audited": 166,
+ "sources": {
+  "plugins/always-dmf/dmf_abi.h": "23179413e2c33fff53d5daf159c11e6d1485ae7dbb9b47512241282ffcefc535",
+  "plugins/always-dmf/dmf.S": "44463d1d9cff8b1d4d97a15e9c600738a94fcd3bfb94660e4e5ee8a487985a0b",
+  "plugins/always-dmf/dmf_ui.c": "9c3e6a38a9b96eed0a0413283d2be54f90f0f9c790f41289568ecf88fbf7594b",
+  "plugins/always-dmf/build/build_dmf_sup.py": "ce5392ca42f5079c242b16c670b6a9d510cf043607bd5f8f927fc35a2fa19e01",
+  "plugins/always-dmf/build/build_dmf_ui.py": "dc30d026456cf7e7ab7fe409ed9f65e4d61788c61b9c183358f65a719881f3bd",
+  "plugins/always-dmf/build/test_dmf_sup.py": "f176a52b9ab00328d8b1ae5451f7ccb37da0d83b443fa0781b330eadd5d8fccf"
+ },
+ "sizes": {
+  "bin": 17088,
+  "block": 17088,
+  "code": 17040,
+  "c_code": 8348,
+  "workspace": 4096,
+  "ui_bin": 85563
+ }
+}
